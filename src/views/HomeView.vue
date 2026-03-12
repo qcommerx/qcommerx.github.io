@@ -131,9 +131,17 @@
 <script setup>
 import { h, onMounted } from 'vue'
 import FaqAccordion from '../components/FaqAccordion.vue'
+import { useMeta } from '../composables/useMeta.js'
 
 onMounted(() => {
-  document.title = 'Home - QCommerx'
+  useMeta({
+    title: 'Registre Sua Marca no INPI – Guia Completo',
+    description: 'Aprenda a registrar sua marca no INPI de forma simples e rápida. Baixe grátis nosso e-book e proteja seu negócio com segurança e eficiência.',
+    url: 'https://www.qcommerx.com.br/',
+    image: 'https://www.qcommerx.com.br/assets/img/og-cover.jpg',
+    imageAlt: 'QCommerx – E-book Registro de Marcas no INPI',
+    keywords: 'registro de marca, INPI, propriedade intelectual, marca registrada, e-book grátis, como registrar marca no Brasil, proteção de marca',
+  })
 })
 
 // Simple inline SVG icon components
