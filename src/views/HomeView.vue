@@ -6,11 +6,11 @@
       <div class="container mx-auto px-4 pt-8 xl:pt-12">
         <div class="flex flex-col items-center text-center">
           <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight max-w-3xl">
-            Criando Sua Marca com Segurança e&nbsp;
+            Registre Sua Marca no INPI com Segurança e&nbsp;
             <span class="underline-accent">Eficiência</span>.
           </h1>
           <p class="text-lg text-gray-400 mb-8 max-w-2xl">
-            Sabemos que você dedica muito tempo e esforço ao seu negócio. Também entendemos a importância de proteger sua marca desde o início. Foi pensando nisso que criamos este e-book especialmente para você.
+            Sabemos que você dedica muito tempo e esforço ao seu negócio. A proteção da sua marca no INPI é essencial desde o início. Foi pensando nisso que criamos este e-book especialmente para você.
           </p>
           <div class="flex justify-center">
             <a

@@ -1,11 +1,26 @@
+# ── Standard crawlers ────────────────────────────────────────────────────────
 User-agent: *
-Disallow: /admin/
-Disallow: /login/
+Allow: /
 Disallow: /ds/
-Disallow: /checkout/
 
-# Allow all other pages to be crawled
+# ── AI / LLM crawlers — allow indexing ───────────────────────────────────────
+User-agent: GPTBot
 Allow: /
 
-# Specify the location of your sitemap
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+# ── Sitemap ───────────────────────────────────────────────────────────────────
 Sitemap: https://www.qcommerx.com.br/sitemap.xml

@@ -68,6 +68,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet" />
 
     <!-- ── Structured Data (Schema.org) ──────────────────────────────────── -->
+    <!-- WebSite Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -90,8 +91,68 @@
       }
     }
     </script>
+
+    <!-- LocalBusiness Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "QCommerx",
+      "url": "https://www.qcommerx.com.br",
+      "description": "E-book completo para registro de marcas no INPI. Aprenda a proteger sua marca no Brasil de forma simples, rápida e sem erros.",
+      "inLanguage": "pt-BR",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Brazil"
+      },
+      "logo": "https://www.qcommerx.com.br/assets/img/512.png",
+      "image": "https://www.qcommerx.com.br/assets/img/og-cover.jpg",
+      "sameAs": [
+        "https://www.instagram.com/qc.br/"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "E-book: Como Registrar Sua Marca no INPI",
+        "url": "https://www.amazon.com.br/gp/product/B09GX8NRDB",
+        "priceCurrency": "BRL",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+
+    <!-- ── Google Analytics GA4 ──────────────────────────────────────────── -->
+    <!-- TODO: Replace G-XXXXXXXXXX with your actual GA4 Measurement ID -->
+    <!-- Get yours at: https://analytics.google.com -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- ── Meta / Facebook Pixel ─────────────────────────────────────────── -->
+    <!-- TODO: Replace XXXXXXXXXXXXXXX with your actual Facebook Pixel ID -->
+    <!-- Get yours at: https://business.facebook.com/events_manager -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', 'XXXXXXXXXXXXXXX');
+      fbq('track', 'PageView');
+    </script>
   </head>
   <body>
+    <!-- Facebook Pixel noscript fallback -->
+    <noscript>
+      <img height="1" width="1" style="display:none"
+           src="https://www.facebook.com/tr?id=XXXXXXXXXXXXXXX&ev=PageView&noscript=1" />
+    </noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
