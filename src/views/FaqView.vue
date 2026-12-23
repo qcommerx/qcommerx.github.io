@@ -24,7 +24,7 @@ onMounted(() => {
     title: 'FAQ – Perguntas Frequentes sobre Registro de Marcas',
     description: 'Tire suas dúvidas sobre registro de marcas no INPI. Veja as perguntas mais frequentes e entenda como proteger sua marca no Brasil.',
     url: 'https://www.qcommerx.com.br/faq',
-    image: 'https://www.qcommerx.com.br/assets/img/og-cover.jpg',
+    image: 'https://www.qcommerx.com.br/assets/img/512.png',
     imageAlt: 'QCommerx FAQ – Dúvidas sobre registro de marcas no INPI',
     keywords: 'FAQ registro de marca, dúvidas INPI, perguntas frequentes marca registrada, como registrar marca Brasil',
     type: 'website',

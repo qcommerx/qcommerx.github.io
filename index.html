@@ -3,6 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+
+    <!-- GitHub Pages SPA fallback: restore the original path after 404.html redirect -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash)
+        }
+      })(window.location)
+    </script>
 
     <!-- ── Primary SEO ───────────────────────────────────────────────────── -->
     <title>Registro de Marca no INPI – Guia Completo | QCommerx</title>
@@ -29,10 +50,10 @@
     <meta property="og:url" content="https://www.qcommerx.com.br/" />
     <meta property="og:title" content="Aprenda a Registrar Sua Marca no INPI – Baixe o E-book Grátis!" />
     <meta property="og:description" content="Proteja sua marca e poupe tempo! Baixe grátis nosso guia e aprenda a registrar sua marca no INPI de forma simples e rápida. Evite erros e economize dinheiro." />
-    <meta property="og:image" content="https://www.qcommerx.com.br/assets/img/og-cover.jpg" />
+    <meta property="og:image" content="https://www.qcommerx.com.br/assets/img/512.png" />
     <meta property="og:image:alt" content="QCommerx – E-book Registro de Marcas no INPI" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
     <meta property="og:site_name" content="QCommerx" />
     <meta property="og:locale" content="pt_BR" />
 
@@ -42,7 +63,7 @@
     <meta name="twitter:creator" content="@qcbr" />
     <meta name="twitter:title" content="Aprenda a Registrar Sua Marca no INPI – Baixe o E-book Grátis!" />
     <meta name="twitter:description" content="Proteja sua marca e poupe tempo! Guia completo para registrar sua marca no INPI de forma simples, rápida e sem erros." />
-    <meta name="twitter:image" content="https://www.qcommerx.com.br/assets/img/og-cover.jpg" />
+    <meta name="twitter:image" content="https://www.qcommerx.com.br/assets/img/512.png" />
     <meta name="twitter:image:alt" content="QCommerx – E-book Registro de Marcas no INPI" />
     <meta name="twitter:url" content="https://www.qcommerx.com.br/" />
 
@@ -106,7 +127,7 @@
         "name": "Brazil"
       },
       "logo": "https://www.qcommerx.com.br/assets/img/512.png",
-      "image": "https://www.qcommerx.com.br/assets/img/og-cover.jpg",
+      "image": "https://www.qcommerx.com.br/assets/img/512.png",
       "sameAs": [
         "https://www.instagram.com/qc.br/"
       ],
@@ -119,40 +140,8 @@
       }
     }
     </script>
-
-    <!-- ── Google Analytics GA4 ──────────────────────────────────────────── -->
-    <!-- TODO: Replace G-XXXXXXXXXX with your actual GA4 Measurement ID -->
-    <!-- Get yours at: https://analytics.google.com -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-
-    <!-- ── Meta / Facebook Pixel ─────────────────────────────────────────── -->
-    <!-- TODO: Replace XXXXXXXXXXXXXXX with your actual Facebook Pixel ID -->
-    <!-- Get yours at: https://business.facebook.com/events_manager -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', 'XXXXXXXXXXXXXXX');
-      fbq('track', 'PageView');
-    </script>
   </head>
   <body>
-    <!-- Facebook Pixel noscript fallback -->
-    <noscript>
-      <img height="1" width="1" style="display:none"
-           src="https://www.facebook.com/tr?id=XXXXXXXXXXXXXXX&ev=PageView&noscript=1" />
-    </noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
