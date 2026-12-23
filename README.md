@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Framework** | [Vue 3](https://vuejs.org/) + Composition API |
-| **Build tool** | [Vite 5](https://vitejs.dev/) |
+| **Build tool** | [Vite 7](https://vitejs.dev/) |
 | **Styling** | [Tailwind CSS 3](https://tailwindcss.com/) |
 | **Routing** | [Vue Router 4](https://router.vuejs.org/) |
 | **Deploy** | GitHub Actions → GitHub Pages |
@@ -35,7 +35,13 @@
 │       ├── AppFooter.vue        # Footer
 │       └── FaqAccordion.vue     # Animated accordion
 ├── public/
-│   └── assets/img/              # Brand images & favicons
+│   ├── assets/img/              # Brand images & favicons
+│   ├── 404.html                 # GitHub Pages SPA fallback
+│   ├── CNAME                    # Custom domain (www.qcommerx.com.br)
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   ├── manifest.json
+│   └── .well-known/security.txt
 ├── index.html                   # Vite entry point + base SEO meta
 ├── tailwind.config.js           # Brand color tokens
 ├── vite.config.js

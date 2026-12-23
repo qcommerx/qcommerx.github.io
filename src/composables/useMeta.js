@@ -71,8 +71,8 @@ export function useMeta({
   setMeta('og:description', description, 'property')
   setMeta('og:image',       image,       'property')
   setMeta('og:image:alt',   imageAlt,    'property')
-  setMeta('og:image:width',  '1200',     'property')
-  setMeta('og:image:height', '630',      'property')
+  setMeta('og:image:width',  '512',      'property')
+  setMeta('og:image:height', '512',      'property')
   setMeta('og:site_name',   siteName,    'property')
   setMeta('og:locale',      'pt_BR',     'property')
 

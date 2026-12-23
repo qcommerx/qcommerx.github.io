@@ -15,7 +15,7 @@
           <div class="flex justify-center">
             <a
               href="https://www.amazon.com.br/gp/product/B09GX8NRDB"
-              rel="author"
+              rel="noopener noreferrer"
               target="_blank"
               class="btn-light shadow-xl text-lg"
             >
@@ -70,7 +70,7 @@
               <div>
                 <a
                   href="https://www.amazon.com.br/gp/product/B09GX8NRDB"
-                  rel="author"
+                  rel="noopener noreferrer"
                   target="_blank"
                   class="btn-secondary inline-block"
                 >
@@ -116,7 +116,7 @@
           </div>
           <a
             href="https://www.amazon.com.br/gp/product/B09GX8NRDB"
-            rel="author"
+            rel="noopener noreferrer"
             target="_blank"
             class="btn-light text-lg whitespace-nowrap flex-shrink-0"
           >
@@ -138,7 +138,7 @@ onMounted(() => {
     title: 'Registre Sua Marca no INPI – Guia Completo',
     description: 'Aprenda a registrar sua marca no INPI de forma simples e rápida. Baixe grátis nosso e-book e proteja seu negócio com segurança e eficiência.',
     url: 'https://www.qcommerx.com.br/',
-    image: 'https://www.qcommerx.com.br/assets/img/og-cover.jpg',
+    image: 'https://www.qcommerx.com.br/assets/img/512.png',
     imageAlt: 'QCommerx – E-book Registro de Marcas no INPI',
     keywords: 'registro de marca, INPI, propriedade intelectual, marca registrada, e-book grátis, como registrar marca no Brasil, proteção de marca',
   })

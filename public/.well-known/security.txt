@@ -1,0 +1,5 @@
+Contact: https://www.qcommerx.com.br
+Contact: https://github.com/qcommerx/qcommerx.github.io/security/advisories/new
+Expires: 2027-12-23T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://www.qcommerx.com.br/.well-known/security.txt

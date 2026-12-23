@@ -1,7 +1,6 @@
 # ── Standard crawlers ────────────────────────────────────────────────────────
 User-agent: *
 Allow: /
-Disallow: /ds/
 
 # ── AI / LLM crawlers — allow indexing ───────────────────────────────────────
 User-agent: GPTBot
