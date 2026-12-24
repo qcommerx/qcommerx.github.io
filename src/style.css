@@ -118,4 +118,34 @@ html.dark {
   .cta-strip h2 {
     color: var(--strip-heading);
   }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    color: var(--heading);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+  .theme-toggle:hover {
+    border-color: var(--badge-border);
+    background-color: var(--bg-raised);
+  }
+  .theme-toggle:active {
+    transform: scale(0.96);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .theme-toggle-icon {
+    width: 20px;
+    height: 20px;
+  }
 }
