@@ -3,7 +3,7 @@
     <div class="container mx-auto px-4 py-8 lg:py-10">
       <hr class="border-white/10 mb-6" />
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-400">
-        <p class="text-sm mb-0">Copyright &copy; {{ year }} QCommerx</p>
+        <p class="text-sm mb-0 text-[#C8C8C8]">Copyright &copy; {{ year }} QCommerx</p>
         <ul class="flex items-center gap-4">
           <li>
             <a

@@ -42,6 +42,9 @@
 │   ├── sitemap.xml
 │   ├── manifest.json
 │   └── .well-known/security.txt
+│
+│   Build: dist/faq/index.html é gerado a partir de dist/index.html
+│   para /faq responder HTTP 200 no GitHub Pages.
 ├── index.html                   # Vite entry point + base SEO meta
 ├── tailwind.config.js           # Brand color tokens
 ├── vite.config.js
@@ -115,8 +118,8 @@ Pushes to `master` automatically trigger a GitHub Actions build and deploy to Gi
 
 | Route | Description |
 |---|---|
-| `/` | Homepage — hero, features, CTA, FAQ preview |
-| `/faq` | Full FAQ page |
+| `/` | Homepage — hero, Bento Grid, mini-diagnóstico, FAQ inline (`/#faq`) e CTA da 2ª edição |
+| `/faq` | Página completa de FAQ (HTTP 200 via `dist/faq/index.html`) |
 
 ---
 

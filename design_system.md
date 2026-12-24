@@ -141,7 +141,7 @@ export default {
 |---|---|---|
 | Logo (SVG) | `assets/img/logo-inverse.svg` | Navbar logo (247×76px) |
 | Hero banner | `assets/img/banner.webp` | Hero section image |
-| E-book cover | `assets/img/ebook-cover.jpg` | CTA section image |
+| E-book cover | `assets/img/ebook-cover.jpg` / `ebook-cover.webp` | 2ª edição cover (hero + OG image) |
 | Favicon 16px | `assets/img/favicon-16x16.png` | Browser favicon |
 | Favicon 32px | `assets/img/favicon-32x32.png` | Browser favicon |
 | App icon 180px | `assets/img/180.png` | Apple touch icon |
@@ -165,7 +165,7 @@ export default {
 |---|---|
 | Language | `pt-BR` |
 | Canonical domain | `https://www.qcommerx.com.br` |
-| OG Image | `assets/img/512.png` |
+| OG Image | `assets/img/ebook-cover.jpg` |
 | Twitter card type | `summary_large_image` |
 | Theme color | `#F7B600` |
 | Web Manifest | `manifest.json` |

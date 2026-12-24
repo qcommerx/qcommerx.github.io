@@ -16,8 +16,12 @@
         </svg>
       </button>
       <Transition name="accordion">
-        <div v-show="openIndex === index" class="pb-4 text-gray-400 text-sm leading-relaxed whitespace-pre-line">
-          {{ item.answer }}
+        <div
+          v-show="openIndex === index"
+          class="pb-4 text-[#C8C8C8] text-sm leading-relaxed whitespace-pre-line"
+        >
+          <span v-if="item.answerHtml" v-html="item.answerHtml"></span>
+          <template v-else>{{ item.answer }}</template>
         </div>
       </Transition>
     </div>
@@ -54,7 +58,7 @@ function toggle(index) {
 }
 .accordion-enter-to,
 .accordion-leave-from {
-  max-height: 500px;
+  max-height: 900px;
   opacity: 1;
 }
 </style>

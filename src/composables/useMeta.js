@@ -16,13 +16,24 @@ export function useMeta({
   title,
   description,
   url,
-  image = 'https://www.qcommerx.com.br/assets/img/512.png',
-  imageAlt = 'QCommerx - Registro de Marcas no INPI',
+  image = 'https://www.qcommerx.com.br/assets/img/ebook-cover.jpg',
+  imageAlt = 'Capa da 2ª edição: Como Registrar Sua Marca Quase Sozinho',
+  imageWidth = '938',
+  imageHeight = '1500',
   type = 'website',
-  keywords = 'registro de marca, INPI, propriedade intelectual, marca registrada, e-book, proteção de marca, Brasil',
+  keywords = 'registro de marca, INPI, propriedade intelectual, marca registrada, e-book, proteção de marca, Brasil, e-INPI, 2ª edição',
+  documentTitle,
+  ogTitle,
+  ogDescription,
+  twitterTitle,
+  twitterDescription,
 }) {
   const siteName = 'QCommerx'
   const twitterHandle = '@qcbr'
+  const resolvedOgTitle = ogTitle || title
+  const resolvedOgDescription = ogDescription || description
+  const resolvedTwitterTitle = twitterTitle || resolvedOgTitle
+  const resolvedTwitterDescription = twitterDescription || resolvedOgDescription
 
   function setMeta(name, content, attr = 'name') {
     let el = document.querySelector(`meta[${attr}="${name}"]`)
@@ -45,7 +56,7 @@ export function useMeta({
   }
 
   // ── Page Title ─────────────────────────────────────────────────────────────
-  document.title = `${title} | ${siteName}`
+  document.title = documentTitle || `${title} | ${siteName}`
 
   // ── Standard SEO ───────────────────────────────────────────────────────────
   setMeta('description', description)
@@ -67,12 +78,12 @@ export function useMeta({
   // ── Open Graph (Facebook, WhatsApp, LinkedIn, Instagram links) ─────────────
   setMeta('og:type',        type,        'property')
   setMeta('og:url',         url,         'property')
-  setMeta('og:title',       title,       'property')
-  setMeta('og:description', description, 'property')
+  setMeta('og:title',       resolvedOgTitle,       'property')
+  setMeta('og:description', resolvedOgDescription, 'property')
   setMeta('og:image',       image,       'property')
   setMeta('og:image:alt',   imageAlt,    'property')
-  setMeta('og:image:width',  '512',      'property')
-  setMeta('og:image:height', '512',      'property')
+  setMeta('og:image:width',  String(imageWidth),  'property')
+  setMeta('og:image:height', String(imageHeight), 'property')
   setMeta('og:site_name',   siteName,    'property')
   setMeta('og:locale',      'pt_BR',     'property')
 
@@ -80,8 +91,8 @@ export function useMeta({
   setMeta('twitter:card',        'summary_large_image')
   setMeta('twitter:site',        twitterHandle)
   setMeta('twitter:creator',     twitterHandle)
-  setMeta('twitter:title',       title)
-  setMeta('twitter:description', description)
+  setMeta('twitter:title',       resolvedTwitterTitle)
+  setMeta('twitter:description', resolvedTwitterDescription)
   setMeta('twitter:image',       image)
   setMeta('twitter:image:alt',   imageAlt)
   setMeta('twitter:url',         url)

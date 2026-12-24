@@ -29,4 +29,7 @@
   .btn-light {
     @apply bg-white text-black font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-200;
   }
+  .bento-card {
+    @apply bg-bg-surface border border-white/15 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.28)] hover:border-brand-secondary/40 transition-colors duration-200;
+  }
 }
