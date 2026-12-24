@@ -4,6 +4,9 @@ import App from './App.vue'
 import HomeView from './views/HomeView.vue'
 import FaqView from './views/FaqView.vue'
 import './style.css'
+import { initTheme } from './composables/useTheme.js'
+
+initTheme()
 
 const router = createRouter({
   history: createWebHistory(),

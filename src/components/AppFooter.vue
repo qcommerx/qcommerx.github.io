@@ -1,16 +1,16 @@
 <template>
   <footer class="mt-auto">
     <div class="container mx-auto px-4 py-8 lg:py-10">
-      <hr class="border-white/10 mb-6" />
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-400">
-        <p class="text-sm mb-0 text-[#C8C8C8]">Copyright &copy; {{ year }} QCommerx</p>
+      <hr class="border-theme mb-6" />
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm mb-0 text-muted">Copyright &copy; {{ year }} QCommerx</p>
         <ul class="flex items-center gap-4">
           <li>
             <a
               href="https://www.instagram.com/qc.br/"
               rel="noopener noreferrer"
               target="_blank"
-              class="text-gray-400 hover:text-brand-secondary transition-colors duration-200"
+              class="text-muted hover:text-accent transition-colors duration-200"
               aria-label="Instagram"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="bi bi-instagram">

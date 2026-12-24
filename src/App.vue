@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col pb-24 md:pb-0">
+  <div class="min-h-screen flex flex-col pb-24 md:pb-0 bg-page text-body">
     <AppNavbar />
     <RouterView />
     <AppFooter />

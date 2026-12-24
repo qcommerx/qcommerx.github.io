@@ -14,7 +14,7 @@ export const faqItems = [
     question: 'Quanto custam as taxas do INPI?',
     answer:
       'As taxas são cobradas pelo INPI e mudam com o tempo. O livro explica quais são e quando pagar. Confira os valores na tabela de retribuições vigente do INPI.',
-    answerHtml: `As taxas são cobradas pelo INPI e mudam com o tempo. O livro explica quais são e quando pagar. Confira os valores na <a href="${INPI_HOME_URL}" target="_blank" rel="noopener noreferrer" class="text-brand-secondary underline hover:text-brand-secondary-dark">tabela de retribuições vigente do INPI</a>.`,
+    answerHtml: `As taxas são cobradas pelo INPI e mudam com o tempo. O livro explica quais são e quando pagar. Confira os valores na <a href="${INPI_HOME_URL}" target="_blank" rel="noopener noreferrer" class="text-accent underline">tabela de retribuições vigente do INPI</a>.`,
   },
   {
     question: 'Esta é a edição mais recente?',

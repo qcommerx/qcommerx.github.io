@@ -2,19 +2,19 @@
   <main class="pt-28 pb-16">
     <div class="container mx-auto px-4">
       <div class="text-center mb-10">
-        <h1 class="text-3xl font-extrabold mb-4 text-[#F4F4F4]">
+        <h1 class="text-3xl font-extrabold mb-4 text-heading">
           Perguntas frequentes
         </h1>
       </div>
       <div class="max-w-2xl mx-auto">
         <FaqAccordion :items="faqItems" />
       </div>
-      <div class="max-w-2xl mx-auto mt-12 bento-card p-6 md:p-8 text-center">
-        <h2 class="text-xl font-extrabold mb-6 text-[#F4F4F4]">
+      <div class="max-w-2xl mx-auto mt-12 cta-strip rounded-2xl p-6 md:p-8 text-center">
+        <h2 class="text-xl font-extrabold mb-6">
           Dê o primeiro passo para proteger sua marca hoje
         </h2>
         <div class="flex justify-center">
-          <AmazonCta align="center" />
+          <AmazonCta align="center" note-on-strip />
         </div>
       </div>
     </div>

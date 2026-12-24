@@ -2,13 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-page: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-raised: #FFFFFF;
+  --border: #E2E8F0;
+  --heading: #0F172A;
+  --body: #1E293B;
+  --muted: #334155;
+  --accent: #78350F;
+  --badge-bg: #FEF3C7;
+  --badge-border: #F59E0B;
+  --cta-bg: #F7B600;
+  --cta-text: #0F172A;
+  --cta-hover: #E0A800;
+  --nav-bg: rgba(248, 250, 252, 0.92);
+  --strip-bg: #0F172A;
+  --strip-heading: #F8FAFC;
+  --strip-body: #E2E8F0;
+  --focus: #0F172A;
+}
+
+html.dark {
+  --bg-page: #0B1120;
+  --bg-card: #162032;
+  --bg-raised: #1E293B;
+  --border: #334155;
+  --heading: #F8FAFC;
+  --body: #E2E8F0;
+  --muted: #CBD5E1;
+  --accent: #F7B600;
+  --badge-bg: rgba(247, 182, 0, 0.12);
+  --badge-border: #F7B600;
+  --cta-bg: #F7B600;
+  --cta-text: #0F172A;
+  --cta-hover: #E0A800;
+  --nav-bg: rgba(11, 17, 32, 0.92);
+  --strip-bg: #1E293B;
+  --strip-heading: #F8FAFC;
+  --strip-body: #E2E8F0;
+  --focus: #F7B600;
+}
+
 @layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--body);
+  }
   body {
-    @apply bg-bg-base text-[#E8E8E8] font-sans;
+    background-color: var(--bg-page);
+    color: var(--body);
+    font-family: Raleway, sans-serif;
   }
 }
 
 @layer components {
+  .text-heading { color: var(--heading); }
+  .text-body { color: var(--body); }
+  .text-muted { color: var(--muted); }
+  .text-accent { color: var(--accent); }
+  .bg-page { background-color: var(--bg-page); }
+  .bg-card { background-color: var(--bg-card); }
+  .border-theme { border-color: var(--border); }
+
   .underline-accent {
     position: relative;
     display: inline-block;
@@ -23,13 +79,43 @@
     background-color: #F7B600;
     border-radius: 2px;
   }
-  .btn-secondary {
-    @apply bg-brand-secondary text-black font-bold px-6 py-3 rounded-lg hover:bg-brand-secondary-dark transition-colors duration-200;
-  }
-  .btn-light {
-    @apply bg-white text-black font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-200;
-  }
+
   .bento-card {
-    @apply bg-bg-surface border border-white/15 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.28)] hover:border-brand-secondary/40 transition-colors duration-200;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+  html.dark .bento-card {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  .spec-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--badge-border);
+    background: var(--badge-bg);
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .btn-cta {
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
+  }
+  .btn-cta:hover {
+    background-color: var(--cta-hover);
+  }
+
+  .cta-strip {
+    background-color: var(--strip-bg);
+    border: 1px solid var(--border);
+    color: var(--strip-body);
+  }
+  .cta-strip h2 {
+    color: var(--strip-heading);
   }
 }

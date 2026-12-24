@@ -6,13 +6,13 @@
 
     <section class="py-8 xl:py-10" aria-labelledby="mid-cta-heading">
       <div class="container mx-auto px-4">
-        <div class="bento-card p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="cta-strip rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <h2 id="mid-cta-heading" class="text-2xl font-extrabold text-[#F4F4F4] mb-2">
+            <h2 id="mid-cta-heading" class="text-2xl font-extrabold mb-2">
               {{ BOOK_SPECS }}
             </h2>
           </div>
-          <AmazonCta class="flex-shrink-0" />
+          <AmazonCta class="flex-shrink-0" note-on-strip />
         </div>
       </div>
     </section>
@@ -23,7 +23,7 @@
     <section id="faq" class="py-12 xl:py-16" aria-labelledby="home-faq-heading">
       <div class="container mx-auto px-4">
         <div class="text-center mb-10">
-          <h2 id="home-faq-heading" class="text-3xl font-extrabold mb-4 text-[#F4F4F4]">
+          <h2 id="home-faq-heading" class="text-3xl font-extrabold mb-4 text-heading">
             Perguntas frequentes
           </h2>
         </div>
@@ -33,7 +33,7 @@
         <p class="text-center mt-8">
           <RouterLink
             to="/faq"
-            class="text-brand-secondary font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+            class="text-accent font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Abrir a página completa de FAQ
           </RouterLink>
@@ -43,13 +43,13 @@
 
     <section class="py-12 xl:py-16 mb-4">
       <div class="container mx-auto px-4">
-        <div class="bg-brand-primary rounded-2xl p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 border border-white/10">
+        <div class="cta-strip rounded-2xl p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-brand-secondary mb-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold mb-2">
               Dê o primeiro passo para proteger sua marca hoje
             </h2>
           </div>
-          <AmazonCta variant="light" class="flex-shrink-0" />
+          <AmazonCta class="flex-shrink-0" note-on-strip />
         </div>
       </div>
     </section>
