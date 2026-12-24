@@ -37,13 +37,14 @@
         <li>
           <button
             type="button"
-            class="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-theme text-heading font-semibold hover:border-[var(--badge-border)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-            :style="{ outlineColor: 'var(--focus)' }"
+            class="theme-toggle"
             :aria-pressed="isDark"
-            :aria-label="isDark ? 'Ativar tema claro' : 'Ativar tema escuro'"
+            :aria-label="themeToggleLabel"
+            :title="themeToggleLabel"
             @click="toggleTheme"
           >
-            {{ isDark ? 'Tema claro' : 'Tema escuro' }}
+            <Sun v-if="isDark" class="theme-toggle-icon" :size="20" aria-hidden="true" />
+            <Moon v-else class="theme-toggle-icon" :size="20" aria-hidden="true" />
           </button>
         </li>
       </ul>
@@ -51,21 +52,24 @@
       <div class="md:hidden flex items-center gap-2">
         <button
           type="button"
-          class="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-theme text-heading text-sm font-semibold"
+          class="theme-toggle"
           :aria-pressed="isDark"
-          :aria-label="isDark ? 'Ativar tema claro' : 'Ativar tema escuro'"
+          :aria-label="themeToggleLabel"
+          :title="themeToggleLabel"
           @click="toggleTheme"
         >
-          {{ isDark ? 'Claro' : 'Escuro' }}
+          <Sun v-if="isDark" class="theme-toggle-icon" :size="20" aria-hidden="true" />
+          <Moon v-else class="theme-toggle-icon" :size="20" aria-hidden="true" />
         </button>
         <button
-          class="flex flex-col justify-center items-center w-11 h-11 gap-1.5 focus:outline-none"
+          class="flex items-center justify-center w-11 h-11 rounded-lg text-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          :style="{ outlineColor: 'var(--focus)' }"
           @click="mobileOpen = !mobileOpen"
-          aria-label="Abrir navegação"
+          :aria-label="mobileOpen ? 'Fechar navegação' : 'Abrir navegação'"
+          :aria-expanded="mobileOpen"
         >
-          <span class="block w-6 h-0.5 transition-all duration-200" :style="{ backgroundColor: 'var(--heading)' }" :class="mobileOpen ? 'rotate-45 translate-y-2' : ''" />
-          <span class="block w-6 h-0.5 transition-all duration-200" :style="{ backgroundColor: 'var(--heading)' }" :class="mobileOpen ? 'opacity-0' : ''" />
-          <span class="block w-6 h-0.5 transition-all duration-200" :style="{ backgroundColor: 'var(--heading)' }" :class="mobileOpen ? '-rotate-45 -translate-y-2' : ''" />
+          <X v-if="mobileOpen" :size="24" aria-hidden="true" />
+          <Menu v-else :size="24" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -82,10 +86,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { Menu, Moon, Sun, X } from '@lucide/vue'
 import { useTheme } from '../composables/useTheme.js'
 
 const { isDark, toggleTheme } = useTheme()
+const themeToggleLabel = computed(() => (isDark.value ? 'Ativar tema claro' : 'Ativar tema escuro'))
 const scrolled = ref(false)
 const mobileOpen = ref(false)
 
