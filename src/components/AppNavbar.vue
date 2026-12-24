@@ -43,13 +43,8 @@
             :title="themeToggleLabel"
             @click="toggleTheme"
           >
-            <svg v-if="isDark" class="theme-toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
-              <path d="M12 3v1.6M12 19.4V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.6M19.4 12H21M4.9 19.1 6 18M18 6l1.1-1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-            <svg v-else class="theme-toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7.2 7.2 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-            </svg>
+            <Sun v-if="isDark" class="theme-toggle-icon" :size="20" aria-hidden="true" />
+            <Moon v-else class="theme-toggle-icon" :size="20" aria-hidden="true" />
           </button>
         </li>
       </ul>
@@ -63,22 +58,18 @@
           :title="themeToggleLabel"
           @click="toggleTheme"
         >
-          <svg v-if="isDark" class="theme-toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
-            <path d="M12 3v1.6M12 19.4V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.6M19.4 12H21M4.9 19.1 6 18M18 6l1.1-1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
-          <svg v-else class="theme-toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7.2 7.2 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-          </svg>
+          <Sun v-if="isDark" class="theme-toggle-icon" :size="20" aria-hidden="true" />
+          <Moon v-else class="theme-toggle-icon" :size="20" aria-hidden="true" />
         </button>
         <button
-          class="flex flex-col justify-center items-center w-11 h-11 gap-1.5 focus:outline-none"
+          class="flex items-center justify-center w-11 h-11 rounded-lg text-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          :style="{ outlineColor: 'var(--focus)' }"
           @click="mobileOpen = !mobileOpen"
-          aria-label="Abrir navegação"
+          :aria-label="mobileOpen ? 'Fechar navegação' : 'Abrir navegação'"
+          :aria-expanded="mobileOpen"
         >
-          <span class="block w-6 h-0.5 transition-all duration-200" :style="{ backgroundColor: 'var(--heading)' }" :class="mobileOpen ? 'rotate-45 translate-y-2' : ''" />
-          <span class="block w-6 h-0.5 transition-all duration-200" :style="{ backgroundColor: 'var(--heading)' }" :class="mobileOpen ? 'opacity-0' : ''" />
-          <span class="block w-6 h-0.5 transition-all duration-200" :style="{ backgroundColor: 'var(--heading)' }" :class="mobileOpen ? '-rotate-45 -translate-y-2' : ''" />
+          <X v-if="mobileOpen" :size="24" aria-hidden="true" />
+          <Menu v-else :size="24" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -96,6 +87,7 @@
 
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { Menu, Moon, Sun, X } from 'lucide-vue-next'
 import { useTheme } from '../composables/useTheme.js'
 
 const { isDark, toggleTheme } = useTheme()

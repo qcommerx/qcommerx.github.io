@@ -7,13 +7,12 @@
         :aria-expanded="openIndex === index"
       >
         <span>{{ item.question }}</span>
-        <svg
+        <ChevronDown
           class="w-5 h-5 flex-shrink-0 ml-4 transition-transform duration-300"
           :class="openIndex === index ? 'rotate-180 text-accent' : 'text-muted'"
-          fill="none" stroke="currentColor" viewBox="0 0 24 24"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
+          :size="20"
+          aria-hidden="true"
+        />
       </button>
       <Transition name="accordion">
         <div
@@ -30,6 +29,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { ChevronDown } from 'lucide-vue-next'
 
 defineProps({
   items: {
