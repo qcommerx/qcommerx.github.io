@@ -87,7 +87,7 @@
 
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue'
-import { Menu, Moon, Sun, X } from 'lucide-vue-next'
+import { Menu, Moon, Sun, X } from '@lucide/vue'
 import { useTheme } from '../composables/useTheme.js'
 
 const { isDark, toggleTheme } = useTheme()
