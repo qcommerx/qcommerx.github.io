@@ -4,10 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!--
+      CSP atual (PR #5): manter intacta enquanto GA4 / Meta Pixel / Amazon Attribution
+      e o banner LGPD ainda não tiverem IDs configurados.
+      Quando o tracking for ativado, atualizar no mínimo:
+        script-src  — incluir os hosts dos scripts (ex.: googletagmanager.com, google-analytics.com, connect.facebook.net)
+        connect-src — incluir os endpoints de coleta (ex.: google-analytics.com, analytics.google.com, facebook.com)
+        img-src     — incluir pixels de fallback (ex.: google-analytics.com, facebook.com)
+        style-src / font-src — só se o banner ou o vendor exigir CSS/fontes externas
+      Não ampliar a CSP antes de existirem IDs reais e um banner de consentimento LGPD.
+    -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
     />
+
+    <!-- Apply saved theme before first paint. Default is light. CSP allows this inline script. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('qcommerx-theme')
+          var theme = stored === 'dark' ? 'dark' : 'light'
+          if (theme === 'dark') document.documentElement.classList.add('dark')
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#F8FAFC')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
 
     <!-- GitHub Pages SPA fallback: restore the original path after 404.html redirect -->
     <script>
@@ -26,9 +52,9 @@
     </script>
 
     <!-- ── Primary SEO ───────────────────────────────────────────────────── -->
-    <title>Registro de Marca no INPI – Guia Completo | QCommerx</title>
-    <meta name="description" content="Aprenda a registrar sua marca no INPI de forma simples e rápida. Baixe grátis nosso e-book e proteja seu negócio com segurança e eficiência." />
-    <meta name="keywords" content="registro de marca, INPI, propriedade intelectual, marca registrada, e-book, proteção de marca, registrar marca Brasil, como registrar marca" />
+    <title>Como Registrar Sua Marca no INPI – Guia Prático (2ª edição) | QCommerx</title>
+    <meta name="description" content="Guia passo a passo para registrar sua marca no INPI: pesquisa, pedido, prazos e o que fazer se for negado. 2ª edição, no Kindle." />
+    <meta name="keywords" content="registro de marca, INPI, propriedade intelectual, marca registrada, e-book, proteção de marca, registrar marca Brasil, como registrar marca, e-INPI, 2ª edição" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <meta name="author" content="QCommerx" />
@@ -48,12 +74,12 @@
     <!-- ── Open Graph — Facebook, WhatsApp, LinkedIn, Instagram links ─────── -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.qcommerx.com.br/" />
-    <meta property="og:title" content="Aprenda a Registrar Sua Marca no INPI – Baixe o E-book Grátis!" />
-    <meta property="og:description" content="Proteja sua marca e poupe tempo! Baixe grátis nosso guia e aprenda a registrar sua marca no INPI de forma simples e rápida. Evite erros e economize dinheiro." />
-    <meta property="og:image" content="https://www.qcommerx.com.br/assets/img/512.png" />
-    <meta property="og:image:alt" content="QCommerx – E-book Registro de Marcas no INPI" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
+    <meta property="og:title" content="Registre sua marca no INPI sem se perder no processo" />
+    <meta property="og:description" content="Da pesquisa de nome ao deferimento: um guia direto, para quem nunca fez um registro. 2ª edição disponível na Amazon (Kindle)." />
+    <meta property="og:image" content="https://www.qcommerx.com.br/assets/img/ebook-cover.jpg" />
+    <meta property="og:image:alt" content="Capa da 2ª edição: Como Registrar Sua Marca Quase Sozinho" />
+    <meta property="og:image:width" content="938" />
+    <meta property="og:image:height" content="1500" />
     <meta property="og:site_name" content="QCommerx" />
     <meta property="og:locale" content="pt_BR" />
 
@@ -61,14 +87,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@qcbr" />
     <meta name="twitter:creator" content="@qcbr" />
-    <meta name="twitter:title" content="Aprenda a Registrar Sua Marca no INPI – Baixe o E-book Grátis!" />
-    <meta name="twitter:description" content="Proteja sua marca e poupe tempo! Guia completo para registrar sua marca no INPI de forma simples, rápida e sem erros." />
-    <meta name="twitter:image" content="https://www.qcommerx.com.br/assets/img/512.png" />
-    <meta name="twitter:image:alt" content="QCommerx – E-book Registro de Marcas no INPI" />
+    <meta name="twitter:title" content="Registre sua marca no INPI sem se perder no processo" />
+    <meta name="twitter:description" content="Da pesquisa de nome ao deferimento: um guia direto, para quem nunca fez um registro. 2ª edição disponível na Amazon (Kindle)." />
+    <meta name="twitter:image" content="https://www.qcommerx.com.br/assets/img/ebook-cover.jpg" />
+    <meta name="twitter:image:alt" content="Capa da 2ª edição: Como Registrar Sua Marca Quase Sozinho" />
     <meta name="twitter:url" content="https://www.qcommerx.com.br/" />
 
     <!-- ── Theme & PWA ────────────────────────────────────────────────────── -->
-    <meta name="theme-color" content="#F7B600" />
+    <meta name="theme-color" content="#F8FAFC" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -96,7 +122,7 @@
       "@type": "WebSite",
       "name": "QCommerx",
       "url": "https://www.qcommerx.com.br",
-      "description": "Aprenda a registrar sua marca no INPI de forma simples e rápida.",
+      "description": "Guia passo a passo para registrar sua marca no INPI: pesquisa, pedido, prazos e o que fazer se for negado. 2ª edição, no Kindle.",
       "inLanguage": "pt-BR",
       "publisher": {
         "@type": "Organization",
@@ -120,21 +146,21 @@
       "@type": "LocalBusiness",
       "name": "QCommerx",
       "url": "https://www.qcommerx.com.br",
-      "description": "E-book completo para registro de marcas no INPI. Aprenda a proteger sua marca no Brasil de forma simples, rápida e sem erros.",
+      "description": "Guia passo a passo para registrar sua marca no INPI: pesquisa, pedido, prazos e o que fazer se for negado. 2ª edição, no Kindle.",
       "inLanguage": "pt-BR",
       "areaServed": {
         "@type": "Country",
         "name": "Brazil"
       },
       "logo": "https://www.qcommerx.com.br/assets/img/512.png",
-      "image": "https://www.qcommerx.com.br/assets/img/512.png",
+      "image": "https://www.qcommerx.com.br/assets/img/ebook-cover.jpg",
       "sameAs": [
         "https://www.instagram.com/qc.br/"
       ],
       "offers": {
         "@type": "Offer",
-        "name": "E-book: Como Registrar Sua Marca no INPI",
-        "url": "https://www.amazon.com.br/gp/product/B09GX8NRDB",
+        "name": "Como Registrar Sua Marca no INPI – Guia Prático (2ª edição)",
+        "url": "https://www.amazon.com.br/dp/B0BXHJ32HW",
         "priceCurrency": "BRL",
         "availability": "https://schema.org/InStock"
       }

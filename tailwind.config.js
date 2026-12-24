@@ -4,6 +4,7 @@ export default {
     './index.html',
     './src/**/*.{vue,js,ts}',
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -13,10 +14,6 @@ export default {
           secondary: '#F7B600',
           'secondary-dark': '#d9a200',
           dark:      '#333333',
-        },
-        bg: {
-          base:    '#222222',
-          surface: '#2A2A2A',
         },
       },
       fontFamily: {
